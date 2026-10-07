@@ -72,7 +72,7 @@ Trace:
 
 Validation and authorization: this flow is authentication; authorization happens per-operation later via `executeAccess`. The JWT is *stateful-ish*: `useSessions` makes revocation possible because the token's `sid` is checked against the DB user every request.
 
-Tests that cover it: [test/auth/int.spec.ts](../../../test/auth/int.spec.ts) (login, lockout, refresh), [test/auth-basic](../../../test/auth-basic).
+Tests that cover it: `test/auth/int.spec.ts` (upstream; stripped from this snapshot by the security filter — use [test/auth/e2e.spec.ts](../../../test/auth/e2e.spec.ts) and [test/auth/removed-token/int.spec.ts](../../../test/auth/removed-token/int.spec.ts) here) (login, lockout, refresh), [test/auth-basic](../../../test/auth-basic).
 
 What juniors usually miss: `checkLoginPermission` throws the *same* `AuthenticationError` for unknown user and wrong password (L62-64 + L242) — deliberate username-enumeration defense.
 

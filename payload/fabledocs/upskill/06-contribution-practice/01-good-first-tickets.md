@@ -77,7 +77,7 @@ Plan: investigate what [getExternalFile.ts](../../../packages/payload/src/upload
 Interview story: "improved the failure UX of a security control without weakening it."
 
 ## Ticket 13: Add an int test for login normalization (email case/trim)
-Difficulty: Easy — 2h. Anchors: [login.ts#L113-L118](../../../packages/payload/src/auth/operations/login.ts#L113-L118); [test/auth/int.spec.ts](../../../test/auth/int.spec.ts).
+Difficulty: Easy — 2h. Anchors: [login.ts#L113-L118](../../../packages/payload/src/auth/operations/login.ts#L113-L118); `test/auth/int.spec.ts` (upstream; stripped from this snapshot by the security filter — use [test/auth/e2e.spec.ts](../../../test/auth/e2e.spec.ts) and [test/auth/removed-token/int.spec.ts](../../../test/auth/removed-token/int.spec.ts) here).
 Plan: create user with mixed-case email; login with padded uppercase; expect success (verify not already covered).
 Interview story: canonical "boundary normalization" test story.
 

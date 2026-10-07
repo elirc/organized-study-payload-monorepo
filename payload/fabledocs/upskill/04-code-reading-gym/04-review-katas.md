@@ -32,7 +32,7 @@ Expected findings — **Blocking**: none strictly, but… **Important**: email s
 
 Author intent: stabilize a lockout test.
 Fake diff summary: adds `await sleep(500)` before assertions; bumps test timeout.
-Files this resembles: [test/auth/int.spec.ts](../../../test/auth/int.spec.ts), lockout logic [login.ts#L224-L243](../../../packages/payload/src/auth/operations/login.ts#L224-L243).
+Files this resembles: `test/auth/int.spec.ts` (upstream; stripped from this snapshot by the security filter — use [test/auth/e2e.spec.ts](../../../test/auth/e2e.spec.ts) and [test/auth/removed-token/int.spec.ts](../../../test/auth/removed-token/int.spec.ts) here), lockout logic [login.ts#L224-L243](../../../packages/payload/src/auth/operations/login.ts#L224-L243).
 Expected findings — **Blocking**: sleeps mask the race instead of removing it; the flake likely comes from parallel attempt increments — the *product* handles this (re-check at L234-239), the test should await the actual condition (poll the user doc's `loginAttempts`) or serialize its attempts. **Important**: violates repo test rules (self-contained, no timing games; see [CLAUDE.md](../../../CLAUDE.md) testing section). **Optional**: name the test after behavior, not "fix flake".
 
 ## Kata 5: "Add `status` filter to jobs run endpoint"
